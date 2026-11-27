@@ -44,8 +44,8 @@ jobs:
       - name: Ensure local data is not tracked
         shell: pwsh
         run: |
-          $pattern = '(^|/)(credentials(?:\.unreadable-[^/]*)?\.bin|[^/]*\.session(?:-journal)?|news\.db(?:-[^/]*)?|settings_free\.json|selected_channels\.json|collector\.lock)$|(^|/)(Дайджесты|logs|Резервные_копии|Релизы|models|\.venv(?:\.unsupported-[^/]*)?|\.test-venv|__pycache__)/'
-          $forbidden = @(git ls-files | Where-Object { $_ -match $pattern })
+          $pattern = '(^|/)(credentials(?:\.unreadable-[^/]*)?\.bin|[^/]*\.session(?:-journal|-wal|-shm)?|news\.db(?:-[^/]*)?|settings_free\.json|selected_channels\.json|collector\.lock|\.env(?!\.example$)(?:\.[^/]*)?|[^/]*\.(?:pem|key|p12|pfx))$|(^|/)(Дайджесты|logs|Резервные_копии|Релизы|models|\.venv(?:\.unsupported-[^/]*)?|\.test-venv|__pycache__)/'
+          $forbidden = @(git -c core.quotePath=false ls-files | Where-Object { $_ -match $pattern })
           if ($forbidden.Count) {
             $forbidden | ForEach-Object { Write-Error "Tracked local data: $_" }
             exit 1
