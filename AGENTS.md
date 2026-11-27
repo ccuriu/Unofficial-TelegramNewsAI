@@ -1,35 +1,18 @@
-## Единая актуализация журналов проектов — 08.11.2026
+# AGENTS.md — Unofficial TelegramNewsAI
 
-**Постоянная директива владельца для всех действующих проектов `ccuriu/*`.** Единая еженедельная автоматизация сверяет фактические GitHub/установленные результаты и обновляет существующий главный журнал проекта **только по существенным изменениям**; при установленном выпуске, смене единственного production-владельца или критическом блокере обновление выполняется немедленно. В журнале держать кратко: цель, последний проверенный продукт, действительно активные задачи/CLAIM, блокер и одно следующее действие. Старые распоряжения сворачивать в ссылки, уникальные доказательства/историю не уничтожать. Не плодить десятки еженедельных отчётов, дублирующих проверяющих, новых задач ради одной строки или задержек из-за формального согласования обычных собственных исправлений.
+## Project rules
 
-**База неизменна:** быстрый путь от исправления до работающей функции; обычный WEB через URIU Bridge и Codex самостоятельно исправляют ошибки в своих областях; готовые безопасные изменения передавать одному production-интегратору немедленно; независимые D:-лаборатории освобождать по точной квитанции. При этом сохраняются реальные права доступа, секреты, Windows SID/ACL, точный SHA/происхождение, LKG/rollback, отсутствие повтора UNKNOWN и профильные ограничения конкретного устройства. **Еженедельный пересмотр не добавляет ни одного обязательного STATUS или предварительного аудита к обычной работе.**
+- Read README.md, PROJECT_STATE.md and SECURITY.md, the task and any active ownership/CLAIM before changing code.
+- Keep the accepted Stable architecture unless a reproducible defect or a demonstrated user need justifies a change. Preserve Telegram account safety, local data, sequential collection and the 50-source boundary.
+- Use isolated work areas, verify source provenance and exact commits, test changes and report actual results. Never replay an operation with unknown outcome or bypass access restrictions. Never expose secrets or personal data.
+- Ordinary WEB and Codex executors may independently fix related defects within their authorized scope. Use the authorized Bridge for Windows work where applicable. Keep production/release ownership and approval boundaries, rollback and native verification; do not substitute fixtures for live evidence.
+- Keep the project journal concise, update on material changes and clean isolated work areas after completion.
 
-[Полный канон](https://github.com/ccuriu/uriu-control-bridge/blob/main/docs/WEEKLY_PROJECT_JOURNAL_POLICY.md).
+## Canonical cross-project policies
 
-# AGENTS.md — Unofficial-TelegramNewsAI: правила работы исполнителей
+The following owner policies remain in force; their canonical versions govern the details rather than duplicate local operational instructions:
 
-## LEAN — использовать по событию, во всех проектах
-
-Исполнители WEB/Codex: на URIU `D:\URIU-OPTIONAL-TOOLS\URIU-LEAN-CYCLE.cmd`. После **существенных** изменений кода и целевых тестов — `-Stage claim -Project D:\lab`; при **большом** журнале ошибок — `-Stage failure -Log D:\log -Top 6`; при изменении подтверждённого MCP-каталога — `-Stage catalog -ToolsJson D:\tools.json`. Не запускать на каждом запросе, маленькой правке или не на том ПК без установленной утилиты. В инженерном отчёте — одна строка о результате или пропуске. Нет фоновых служб и доказанной экономии Plus. [Единое правило](https://github.com/ccuriu/uriu-control-bridge/blob/main/docs/URIU_LEAN_GLOBAL_WORKFLOW.md).
-
-
-
-## Обязательный межпроектный канон администраторов URIU (решение владельца 31.10.2026)
-
-**Для текущих и будущих MAIN ADMIN, преемников, веб-чатов, Codex и локальных исполнителей.** Администратор обязан: **(1)** выдавать список задач, карту исполнителей/ролей, отдельные точные TXT и общий пакет при параллельных заданиях; **(2)** разрешать и требовать самостоятельного исправления сопутствующих ошибок собственной области до функционального результата в одном CLAIM, а при чужом блокере передавать минимальный точный патч владельцу без остановки независимой работы; **(3)** при исправном авторизованном URIU Bridge назначать обычные чаты ChatGPT через плагин на разработку, правку кода, тестирование и исправления **наравне с Codex**, используя Codex при действительном преимуществе, а не как обязательный посредник. Чужие исключительные права, реальный выпуск, owner GO, безопасность и запрет повторов UNKNOWN сохраняются. **При создании любого нового проекта перенести эту ссылку в его AGENTS.md.**
-
-[Полный обязательный канон администрирования](https://github.com/ccuriu/uriu-control-bridge/blob/main/docs/CROSS_PROJECT_ADMIN_EXECUTION_CANON.md).
-
-## ПРАВИЛО ВЛАДЕЛЬЦА ДЛЯ ВСЕХ ПРОЕКТОВ URIU — автономное исправление блокеров
-
-**Постоянный канон (2026-10-30).** Исполнитель не прекращает работу при каждой обычной ошибке: поставленная задача уже включает самостоятельную диагностику, исправление проблем в своих исходниках, тестах, фикстурах, адаптерах и сборке, повторную проверку и доведение до полезного проверенного результата. Одна задача/CLAIM и одна рабочая ветка — исправляем найденные по пути зависимые дефекты без нового Issue на одну строку. Это правило обязательно для веб-чатов, Codex, локальных агентов, MAIN ADMIN и QA.
-
-Если блокер находится в чужих эксклюзивных файлах: подготовить точный минимальный patch/handoff, продолжить независимую часть и менять чужой код только после передачи права записи. Реальные опасные действия, производство, merge/release, секреты, ACL/SID/source attestation, лицензии, физические устройства, безопасность и принятый/UNKNOWN request без повторного запуска остаются под действующими ограничениями проекта. RED-результат — повод исправить проблему; подменять native/installed/live проверки фикстурами нельзя. Остановиться допустимо только по доказанному жёсткому препятствию с точными данными и одним следующим действием.
-
-Это новое решение владельца имеет приоритет над более ранним правилом «STOP после одной обычной диагностики» **только для сопутствующих исправляемых ошибок в своей области**. Все действующие профильные запреты и исключительное владение релизом сохраняются.
-
-[Полный канон URIU](https://github.com/ccuriu/uriu-control-bridge/blob/main/docs/EXECUTOR_AUTONOMY_CANON.md) · [Решение владельца](https://github.com/ccuriu/uriu-control-bridge/issues/684#issuecomment-6509703240).
-
-## Правила конкретного проекта
-
-Прежде чем писать код, сверить README, текущее целевое Issue, действующие project docs и занятые CLAIM/ветки. Обычная самостоятельная правка блокеров разрешена только в собственной подсистеме; крупные архитектурные решения, установка, релиз, доступы и опасные действия — по специальным правилам этого репозитория и решению владельца. Подтверждать точные commit/SHA, тесты и фактический статус SOURCE/NATIVE/INSTALLED/LIVE; не повторять неизвестные запросы и не подменять полезную работу отчётами.
+- [Executor autonomy](https://github.com/ccuriu/uriu-control-bridge/blob/main/docs/EXECUTOR_AUTONOMY_CANON.md)
+- [Administration and executor roles](https://github.com/ccuriu/uriu-control-bridge/blob/main/docs/CROSS_PROJECT_ADMIN_EXECUTION_CANON.md)
+- [Event-driven LEAN workflow](https://github.com/ccuriu/uriu-control-bridge/blob/main/docs/URIU_LEAN_GLOBAL_WORKFLOW.md)
+- [Weekly project journal](https://github.com/ccuriu/uriu-control-bridge/blob/main/docs/WEEKLY_PROJECT_JOURNAL_POLICY.md)

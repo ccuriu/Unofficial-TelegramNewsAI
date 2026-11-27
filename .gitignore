@@ -5,11 +5,22 @@ telegram_session.session
 telegram_session.session-journal
 *.session
 *.session-journal
+*.session-wal
+*.session-shm
 selected_channels.json
 settings_free.json
 news.db
 news.db-*
 collector.lock
+
+# Local secrets and keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
 
 # Generated output and downloaded models
 Дайджесты/

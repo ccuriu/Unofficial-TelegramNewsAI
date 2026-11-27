@@ -1,75 +1,40 @@
 # Unofficial TelegramNewsAI — Project State
 
-Updated: 2026-09-26
+Updated: 2026-11-27
 
-## Accepted baseline
+## Supported baseline
 
-- Release: `5.5.0 Stable`
-- Initial Stable acceptance commit: `c21fe3c8a7c2ac2ea9fe416f8fd5c0f1e43b89c9`
-- Public `v5.5.0` release tag / verified CI artifact commit: `fc7f03c7f288172c6e2a9631a7ef53019798b1ae`
-- Export schema: `8`
-- Digest profile: `9.1`
-- Maximum selected sources: `50`
-- Production Telegram transport: Telethon / MTProto
-- Web preview: research only, not production
+- Public release: `v5.5.0 Stable` (2026-09-25).
+- Export schema 8; digest profile 9.1; maximum 50 selected sources.
+- Production transport: Telethon / MTProto, sequential collection.
+- Main source branch: `main`. The published release tag is immutable; subsequent documentation, fixture and standalone updater fixes are recorded in Git history.
+- Last verified pre-cleanup main CI: [successful Windows run](https://github.com/ccuriu/Unofficial-TelegramNewsAI/actions/runs/42422698052).
 
-## Accepted quality and safety state
+## Accepted evidence
 
-- Real 50-source Telegram/API safety acceptance: PASS.
-- No FloodWait, forced reauthorization, account/session safety signal or observed message-loss regression in the accepted Stable run.
-- SQLite integrity / retention / search regression coverage: PASS.
-- Event-candidate, continuity-context, direct source-link and Markdown/JSON export regressions: PASS.
-- Standalone updater self-test, clean install and in-place update: PASS.
-- Live updater smoke on the installed Windows copy: PASS; session, credentials, settings, selected channels and database were preserved byte-for-byte.
-- Public Stable release ZIP and checksum: PASS.
-- Public updater asset SHA-256: `bccb0aeb6cbc7183602b2e74c1b8fd0d58e4242a23ce4fa5ee184743be1d30d8`.
-- Public quick-start PDF SHA-256: `4d494fd4ec4d5f13607c24135f8868ce2dc7d089dce20b03bc647708c9a010dc`.
-- User-facing onboarding: README quick start + `docs/INSTALLATION.md` + Release PDF.
-- Public repository hygiene: tracked local credentials/session/database/settings/logs are excluded; public fixtures use synthetic channel names, usernames, IDs and example links.
-- Repository topic `ai` is not present; current positioning does not claim an embedded AI API.
+- Real 50-source acceptance: no observed FloodWait, forced reauthorization, session/account safety signal or message-loss regression; SQLite quick_check OK. This is not a guarantee from Telegram.
+- Offline regressions cover search, retention, event candidates, continuity, source links and JSON/Markdown export.
+- Windows launcher, clean install, standalone updater and in-place update acceptance passed; live update preserved session, credentials, settings, channels and database byte-for-byte.
+- Public ZIP, checksum, standalone updater and quick-start PDF are available in the [release](https://github.com/ccuriu/Unofficial-TelegramNewsAI/releases/tag/v5.5.0).
 
-## Current phase
+## Current phase: stable maintenance
 
-**PUBLIC STABLE OPERATION / OBSERVATION**
+The supported product flow is complete: selected Telegram sources → local SQLite history → search/period selection → Markdown/JSON export → optional user-initiated external analysis. No embedded AI API or automatic external AI transfer.
 
-The supported `v5.5.0 Stable` release is public and the normal product flow is complete:
+Prefer reproducible bug fixes, security maintenance and demonstrated usability improvements. Do not reopen transport development, increase source limits or add aggressive parallelism merely to extend the feature list. Keep Ukrainian, Russian and English language-processing coverage and synthetic test fixtures.
 
-**selected Telegram sources → local SQLite history → selected period/search → Markdown/JSON export → optional user-initiated external analysis.**
+The Web-preview experiment was not accepted as a production replacement: 764 of 798 reference IDs represented (95.7%), 34 unexplained omissions. Keep Telethon; do not add an automatic fallback without equivalent completeness and a new review of platform conditions.
 
-The application itself has no embedded AI API and performs no automatic transfer of Telegram content to an external AI/ML service.
+## Historical research
 
-Do not reopen Telegram/network development without a reproducible defect, recurring quality/usability problem, or safety/reliability regression. A one-off external-model mistake is not a collector/export defect when the required material is present correctly in the export.
+Completed test and research records remain available at the audited historical revision, rather than as active documentation:
 
-## Source of truth
+- [Telegram API acceptance](https://github.com/ccuriu/Unofficial-TelegramNewsAI/blob/d387c0cef41116711b17aa02ed7fa9d22c4ae53e/docs/TELEGRAM_API_TESTING.md)
+- [Web-preview experiment](https://github.com/ccuriu/Unofficial-TelegramNewsAI/blob/d387c0cef41116711b17aa02ed7fa9d22c4ae53e/docs/WEB_PREVIEW_EXPERIMENT.md)
+- [September 2026 platform research](https://github.com/ccuriu/Unofficial-TelegramNewsAI/blob/d387c0cef41116711b17aa02ed7fa9d22c4ae53e/docs/TELEGRAM_API_TERMS_RESEARCH_2026-09-22.md) — historical only; it is not a current compliance conclusion.
 
-Use, in order:
+## Safety and next action
 
-1. actual repository `main`;
-2. this file;
-3. current coordinating chat.
+See [SECURITY.md](SECURITY.md) for current product safety and privacy rules. Protect user credentials, session, database, settings, channel list, logs and exports. Keep release and updater allowlists. Stop the network stage on FloodWait or account/session safety signals.
 
-README, SECURITY.md, tests and GitHub history clarify details but do not override current `main`.
-
-## Public repository status
-
-- Visibility: public.
-- Supported Release: `v5.5.0 Stable`.
-- Stable branch policy: `main` is the accepted source branch; temporary PR branches are deleted after merge.
-- User-facing docs contain no real Telegram channel list or private user data.
-- Regression fixtures must use synthetic channel names/usernames/IDs unless a real platform identifier is essential to the behavior being tested.
-- Official Telegram/platform URLs and reserved/example URLs are allowed where they document or test protocol behavior.
-- Historical one-time release/audit details remain available in Git history instead of being carried as active public documentation.
-
-## Language handling
-
-The public UI/documentation is Russian-first. Ukrainian text that remains inside the collector or regression suite is intentional language-processing coverage (stopwords, morphology, RU/UA aliases and multilingual Telegram-content handling), not user-specific data. Do not remove it merely for cosmetic repository cleanup if doing so would reduce search or digest quality.
-
-## Operational guardrails
-
-- Account safety is more important than channel count or speed.
-- Keep Telegram collection sequential and stop the relevant network stage on FloodWait, PEER_FLOOD, revoked/lost session or similar safety signals.
-- Do not add aggressive parallel collection, alternate scraping transports or extra Telegram APIs without demonstrated need.
-- Do not repeat accepted Telegram network load tests for documentation-only or offline changes.
-- API ID, API Hash, session files, credentials, tokens and passwords are secrets and must not be committed or exposed.
-- Prefer small, evidence-driven fixes over broad refactors.
-- If no useful next development stage exists, continue Stable operation/observation.
+Next action: maintain the Stable line; investigate reproducible reports or dependency/security changes when they arise. No new product development stage is required solely because time has passed.

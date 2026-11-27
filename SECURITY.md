@@ -30,7 +30,7 @@ Unofficial TelegramNewsAI — локальная неофициальная Wind
 
 Текущая пакетная архитектура синхронизирует выбранные источники для локального хранения/поиска/экспорта и не является полноценным интерфейсом чтения Telegram-ленты. Она не запрашивает отдельный поток Sponsored Messages. Это зафиксированное свойство текущей версии, а не универсальное юридическое заключение. При переходе к встроенному reader UI, hosted-сервису, автоматической внешней обработке или иной новой продуктовой модели условия платформы должны быть перепроверены до релиза.
 
-Официальные документы: [Telegram API Terms](https://core.telegram.org/api/terms), [Content Licensing](https://telegram.org/tos/content-licensing), [Sponsored Messages](https://core.telegram.org/api/sponsored-messages). Техническая фиксация исследования: [docs/TELEGRAM_API_TERMS_RESEARCH_2026-09-22.md](docs/TELEGRAM_API_TERMS_RESEARCH_2026-09-22.md).
+Официальные документы: [Telegram API Terms](https://core.telegram.org/api/terms), [Content Licensing](https://telegram.org/tos/content-licensing), [Sponsored Messages](https://core.telegram.org/api/sponsored-messages). Исторические технические исследования перечислены в [PROJECT_STATE.md](PROJECT_STATE.md).
 
 ## Хранение credentials
 
@@ -47,12 +47,12 @@ Unofficial TelegramNewsAI — локальная неофициальная Wind
 Не прикладывайте к Issue, Pull Request, Discussions, Actions artifact или публичному сообщению:
 
 - `credentials.bin` и `credentials.unreadable-*.bin`;
-- любые `*.session` и `*.session-journal`;
+- любые `*.session` и их SQLite-файлы `*.session-journal`, `*.session-wal`, `*.session-shm`;
 - Telegram API ID, API Hash, код подтверждения и номер телефона;
 - `news.db` и `news.db-*`;
 - `selected_channels.json` и `settings_free.json`;
 - логи и содержимое `Дайджесты` / `Резервные_копии`;
-- cookies, токены, приватные URL и скриншоты с личными данными.
+- cookies, токены, файлы `.env`, приватные ключи, приватные URL и скриншоты с личными данными.
 
 Эти пути исключаются `.gitignore` и дополнительно проверяются CI, но перед публикацией вложений всё равно нужна ручная проверка.
 
@@ -66,7 +66,7 @@ Unofficial TelegramNewsAI — локальная неофициальная Wind
 2. Завершите затронутую Telegram-сессию в списке активных устройств и создайте новую.
 3. Замените опубликованные токены/credentials там, где это возможно.
 4. Удалите публичное вложение.
-5. Если секрет попал в Git-историю, обычного удаления новым коммитом недостаточно: историю и все refs нужно очистить до публичного открытия.
+5. Если секрет попал в Git-историю, обычного удаления новым коммитом недостаточно: историю и затронутые refs нужно очистить, а опубликованные секреты отозвать; для публичного репозитория также учитывайте форки, кэши и копии.
 
 ## Поддерживаемая версия
 
